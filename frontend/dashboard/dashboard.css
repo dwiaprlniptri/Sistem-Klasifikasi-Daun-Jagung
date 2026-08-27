@@ -270,26 +270,6 @@
     font-weight: 700 !important;
 }
 
-/* Ganti teks bawaan Streamlit menjadi Bahasa Indonesia.
-   Teks asli disembunyikan dengan font-size 0, lalu diganti lewat ::after. */
-[data-testid="stCameraInput"] button p {
-    font-size: 0 !important;
-    line-height: 1.4 !important;
-}
-
-[data-testid="stCameraInput"] button p::after {
-    content: "Ambil Gambar";
-    font-size: 15px !important;
-    font-weight: 700 !important;
-    color: #ffffff !important;
-}
-
-/* Saat foto sudah diambil, video berganti menjadi img dan tombolnya
-   berfungsi menghapus foto, jadi teksnya ikut menyesuaikan. */
-[data-testid="stCameraInput"]:has(img) button p::after {
-    content: "Ambil Ulang";
-}
-
 /* =========================
    TOMBOL ANALISIS GAMBAR
 ========================= */
