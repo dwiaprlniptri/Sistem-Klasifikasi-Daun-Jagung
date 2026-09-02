@@ -213,17 +213,17 @@ def display_dashboard_page():
     with method_col:
         selected_method = st.radio(
             "Pilih metode input",
-            ["📂 Upload File", "📷 Kamera"],
+            ["Upload File", "Kamera"],
             index=None,
             horizontal=True,
             key="method_selector",
             label_visibility="collapsed",
         )
 
-    if selected_method == "📂 Upload File":
+    if selected_method == "Upload File":
         st.session_state.input_method = "Upload File"
         st.session_state.show_camera_result = False
-    elif selected_method == "📷 Kamera":
+    elif selected_method == "Kamera":
         st.session_state.input_method = "Kamera"
         st.session_state.show_upload_result = False
 
@@ -340,10 +340,10 @@ with st.sidebar:
     st.markdown(
         """
 ### Model
-MobileNetV2 + LBP
+MobileNetV2 + ULBP
 
 ### Kelas
-4 Kelas Penyakit
+4 Kelas
 """
     )
 
