@@ -245,9 +245,9 @@ def display_upload_section():
         args=(upload_key,),
     )
 
-    if st.button("Analisis gambar", use_container_width=True, key=f"analyze_upload_{counter}"):
+    if st.button("Analisis citra", use_container_width=True, key=f"analyze_upload_{counter}"):
         if st.session_state.current_upload_bytes is None:
-            st.warning("Silakan upload gambar terlebih dahulu.")
+            st.warning("Silakan upload citra terlebih dahulu.")
         else:
             st.session_state.show_upload_result = True
 
@@ -274,7 +274,7 @@ def display_camera_section():
         label_visibility="collapsed",
     )
 
-    if st.button("Analisis gambar", use_container_width=True, key=f"analyze_camera_{counter}"):
+    if st.button("Analisis citra", use_container_width=True, key=f"analyze_camera_{counter}"):
         if st.session_state.current_camera_bytes is None:
             st.warning("Silakan ambil foto daun jagung terlebih dahulu.")
         else:
