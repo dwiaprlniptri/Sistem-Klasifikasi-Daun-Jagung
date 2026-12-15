@@ -105,6 +105,8 @@ def load_model_from_path(model_path, use_lbp, lbp_in_dim):
 
     if isinstance(ckpt, dict) and "model_state_dict" in ckpt:
         state_dict = ckpt["model_state_dict"]
+    elif isinstance(ckpt, dict) and "state_dict" in ckpt:
+        state_dict = ckpt["state_dict"]
     else:
         state_dict = ckpt
 

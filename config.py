@@ -21,7 +21,7 @@ BG_IMAGE_PATH = os.path.join(BASE_DIR, "assets", "bg.png")
 MODEL_PATH = os.path.join(
     BASE_DIR,
     "models",
-    "best_hybrid_mobilenetv2_lbp59_70_20_10.pth"
+    "model_Hybrid_80_10_10_lr0_001_bs64_do0_4_RMSprop.pth"
 )
 
 MODEL_CFG = {
@@ -35,11 +35,11 @@ MODEL_CFG = {
 # ==========================================
 # KELAS DAN INFORMASI DIAGNOSIS
 # ==========================================
-CLASS_NAMES = ["Blight", "Common Rus", "Gray Leaf Spot", "Healthy"]
+CLASS_NAMES = ["Blight", "Common Rust", "Gray Leaf Spot", "Healthy"]
 
 CLASS_DISPLAY = {
     "Blight": "Blight",
-    "Common Rus": "Common Rust",
+    "Common Rust": "Common Rust",
     "Gray Leaf Spot": "Gray Leaf Spot",
     "Healthy": "Healthy",
     "Tidak Terdeteksi": "Tidak Terdeteksi",
@@ -48,7 +48,7 @@ CLASS_DISPLAY = {
 CLASS_COLOR = {
     "Healthy": "result-green",
     "Blight": "result-red",
-    "Common Rus": "result-orange",
+    "Common Rust": "result-orange",
     "Gray Leaf Spot": "result-yellow",
 }
 
@@ -62,7 +62,7 @@ DISEASE_INFO = {
         "Blight atau hawar daun biasanya ditandai dengan bercak memanjang "
         "berwarna cokelat hingga keabu-abuan pada daun jagung."
     ),
-    "Common Rus": (
+    "Common Rust": (
         "Common Rust atau karat daun biasanya ditandai dengan bintik-bintik kecil "
         "berwarna cokelat kemerahan seperti karat pada permukaan daun jagung."
     ),
