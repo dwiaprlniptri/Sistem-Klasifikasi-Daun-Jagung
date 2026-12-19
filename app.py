@@ -1,5 +1,3 @@
-"""Aplikasi web Streamlit untuk klasifikasi penyakit daun jagung."""
-
 import hashlib
 from io import BytesIO
 
@@ -161,7 +159,7 @@ def display_results(image, input_method, analysis_key):
     try:
         model = get_model()
     except Exception as e:
-        st.error("Model gagal dimuat. Periksa file model dan path model.")
+        st.error("Model gagal dimuat. Periksa file model dan lokasi file model.")
         st.code(str(e))
         return
 
@@ -213,21 +211,21 @@ def display_dashboard_page():
     with method_col:
         selected_method = st.radio(
             "Pilih metode input",
-            ["Upload File", "Kamera"],
+            ["Unggah Berkas", "Kamera"],
             index=None,
             horizontal=True,
             key="method_selector",
             label_visibility="collapsed",
         )
 
-    if selected_method == "Upload File":
-        st.session_state.input_method = "Upload File"
+    if selected_method == "Unggah Berkas":
+        st.session_state.input_method = "Unggah Berkas"
         st.session_state.show_camera_result = False
     elif selected_method == "Kamera":
         st.session_state.input_method = "Kamera"
         st.session_state.show_upload_result = False
 
-    if st.session_state.input_method == "Upload File":
+    if st.session_state.input_method == "Unggah Berkas":
         display_upload_section()
     elif st.session_state.input_method == "Kamera":
         display_camera_section()
@@ -247,7 +245,7 @@ def display_upload_section():
 
     if st.button("Analisis citra", use_container_width=True, key=f"analyze_upload_{counter}"):
         if st.session_state.current_upload_bytes is None:
-            st.warning("Silakan upload citra terlebih dahulu.")
+            st.warning("Silakan unggah citra terlebih dahulu.")
         else:
             st.session_state.show_upload_result = True
 
@@ -259,7 +257,7 @@ def display_upload_section():
             f"{st.session_state.current_upload_size}_{counter}"
         )
 
-        display_results(image, "Upload File", analysis_key)
+        display_results(image, "Unggah Berkas", analysis_key)
 
 
 def display_camera_section():
@@ -325,7 +323,7 @@ with st.sidebar:
 
     page = st.radio(
         "Pilih Halaman",
-        ["Dashboard", "Riwayat Analisis"],
+        ["Beranda", "Riwayat Analisis"],
         key="page_navigation",
     )
 
@@ -351,11 +349,11 @@ MobileNetV2 + ULBP
 # ==========================================
 # 9. ROUTING HALAMAN
 # ==========================================
-if page == "Dashboard":
-    if st.session_state.last_page != "Dashboard":
+if page == "Beranda":
+    if st.session_state.last_page != "Beranda":
         reset_input_state()
 
-    st.session_state.last_page = "Dashboard"
+    st.session_state.last_page = "Beranda"
     display_dashboard_page()
 
 elif page == "Riwayat Analisis":

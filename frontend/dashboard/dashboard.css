@@ -188,6 +188,32 @@
     font-size: 1rem !important;
 }
 
+/* ===== Terjemahan teks bawaan Streamlit (kotak unggah) =====
+   Teks asli disembunyikan dengan font-size 0, lalu diganti lewat ::after. */
+
+/* Tombol: "Upload" -> "Pilih Berkas" */
+[data-testid="stFileUploader"] section > span button p {
+    font-size: 0 !important;
+}
+
+[data-testid="stFileUploader"] section > span button p::after {
+    content: "Pilih Gambar";
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+}
+
+/* Keterangan: "200 MB per file - JPG, JPEG, PNG" */
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzoneInstructions"] span {
+    font-size: 0 !important;
+}
+
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzoneInstructions"] span::after {
+    content: "200MB per berkas • JPG, JPEG, PNG";
+    font-size: 14px !important;
+    color: #cbd5e1 !important;
+}
+
 /* =========================
    CAMERA STYLE
 ========================= */
@@ -268,6 +294,26 @@
 [data-testid="stCameraInput"] button div {
     color: #ffffff !important;
     font-weight: 700 !important;
+}
+
+/* ===== Terjemahan teks bawaan Streamlit (kamera) ===== */
+[data-testid="stCameraInput"] button,
+[data-testid="stCameraInput"] button * {
+    font-size: 0 !important;
+}
+
+[data-testid="stCameraInput"] button::after {
+    content: "Ambil Gambar";
+    display: inline-block;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    color: #ffffff !important;
+}
+
+/* Setelah foto diambil, tombol berfungsi menghapus foto */
+[data-testid="stCameraInput"]:has(img) button::after {
+    content: "Ambil Ulang";
 }
 
 /* =========================

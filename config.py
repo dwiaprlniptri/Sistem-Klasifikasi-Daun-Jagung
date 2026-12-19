@@ -1,5 +1,3 @@
-"""Konfigurasi terpusat aplikasi klasifikasi penyakit daun jagung."""
-
 import os
 
 import streamlit as st
@@ -7,7 +5,7 @@ import streamlit as st
 # ==========================================
 # IDENTITAS APLIKASI
 # ==========================================
-APP_TITLE = "Klasifikasi Daun Jagung"
+APP_TITLE = "Deteksi Daun Jagung"
 APP_ICON = "🌽"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -38,10 +36,10 @@ MODEL_CFG = {
 CLASS_NAMES = ["Blight", "Common Rust", "Gray Leaf Spot", "Healthy"]
 
 CLASS_DISPLAY = {
-    "Blight": "Blight",
-    "Common Rust": "Common Rust",
-    "Gray Leaf Spot": "Gray Leaf Spot",
-    "Healthy": "Healthy",
+    "Blight": "Hawar Daun",
+    "Common Rust": "Karat Daun",
+    "Gray Leaf Spot": "Bercak Daun Abu-abu",
+    "Healthy": "Sehat",
     "Tidak Terdeteksi": "Tidak Terdeteksi",
 }
 
@@ -59,15 +57,15 @@ UNDETECTED_LABEL = "Tidak Terdeteksi"
 
 DISEASE_INFO = {
     "Blight": (
-        "Blight atau hawar daun biasanya ditandai dengan bercak memanjang "
+        "Hawar daun biasanya ditandai dengan bercak memanjang "
         "berwarna cokelat hingga keabu-abuan pada daun jagung."
     ),
     "Common Rust": (
-        "Common Rust atau karat daun biasanya ditandai dengan bintik-bintik kecil "
+        "Karat daun biasanya ditandai dengan bintik-bintik kecil "
         "berwarna cokelat kemerahan seperti karat pada permukaan daun jagung."
     ),
     "Gray Leaf Spot": (
-        "Gray Leaf Spot biasanya ditandai dengan bercak memanjang berwarna abu-abu "
+        "Bercak daun abu-abu biasanya ditandai dengan bercak memanjang berwarna abu-abu "
         "atau kecokelatan pada daun jagung."
     ),
     "Healthy": (
@@ -79,7 +77,7 @@ DEFAULT_INFO = "Informasi diagnosis belum tersedia."
 
 UNDETECTED_INFO = (
     "Gambar tidak terdeteksi sebagai kategori penyakit daun jagung karena nilai "
-    "confidence tertinggi berada di bawah "
+    "keyakinan tertinggi berada di bawah "
     f"{CONFIDENCE_THRESHOLD * 100:.0f}%. Gunakan gambar daun jagung yang "
     "lebih jelas, fokus, dan memiliki pencahayaan yang cukup."
 )
@@ -89,7 +87,7 @@ INVALID_IMAGE_LABEL = "Gambar Tidak Valid"
 INVALID_IMAGE_INFO = (
     "Gambar yang diunggah tidak terdeteksi sebagai gambar daun jagung. "
     "Silakan unggah foto daun jagung yang jelas, fokus, dan tidak terlalu "
-    "banyak background."
+    "banyak latar belakang."
 )
 
 
